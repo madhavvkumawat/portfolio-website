@@ -9,22 +9,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#080B1F;
-    --ink-2:#0F1440;
-    --ink-3:#161C52;
-    --indigo:#4F46E5;
-    --indigo-soft:#7C74F0;
-    --violet:#8B5CF6;
-    --gold:#E8B54D;
-    --gold-soft:#F3D08A;
-    --cream:#F5F3FF;
-    --muted:#A6A1C9;
-    --muted-2:#7B769E;
-    --card:rgba(255,255,255,0.045);
-    --card-hover:rgba(255,255,255,0.075);
-    --border:rgba(255,255,255,0.09);
-    --border-strong:rgba(255,255,255,0.16);
-    --shadow-gold:0 0 0 rgba(232,181,77,0);
+    /* Theme: ~60% white (background), 30% black (text), 10% green (accents) */
+    --ink:#FFFFFF;            /* primary background (white) */
+    --ink-2:#F7F7F7;          /* subtle alternate background */
+    --ink-3:#EFEFEF;          /* deeper alternate */
+
+    --indigo:#E8F6EE;        /* soft neutral for gradients */
+    --indigo-soft:#DFF3E8;
+    --violet:#EAF7F0;
+
+    --gold:#16A34A;          /* accent green (~10%) */
+    --gold-soft:#A7F3D0;     /* lighter green */
+
+    --cream:#0B0B0B;         /* primary text (black-ish, ~30%) */
+    --muted:#6B7280;         /* muted text */
+    --muted-2:#9CA3AF;
+
+    --card:rgba(11,11,11,0.03);       /* subtle card tint on white */
+    --card-hover:rgba(11,11,11,0.05);
+    --border:rgba(11,11,11,0.06);
+    --border-strong:rgba(11,11,11,0.10);
+
+    --shadow-gold:0 0 0 rgba(22,163,74,0);
     --maxw:1180px;
   }
 
@@ -116,10 +122,11 @@
   .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
   .mobile-menu{
-    position:fixed;inset:0;background:rgba(8,10,28,0.98);backdrop-filter:blur(10px);
+    position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(6px);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
     z-index:1050;
     transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.18,1);
+    color:var(--cream);
   }
   .mobile-menu.open{transform:translateY(0);}
   .mobile-menu a{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--cream);font-weight:600;}
@@ -317,9 +324,17 @@
 
   .rings-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
   .ring-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;}
-  .ring-item svg{transform:rotate(-90deg);}
-  .ring-item .ring-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;position:relative;top:-108px;}
-  .ring-item .ring-label{font-size:0.8rem;color:var(--muted);margin-top:-96px;max-width:120px;}
+  .ring-figure{position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center;}
+  .ring-item svg{width:100px;height:100px;display:block;transform:rotate(-90deg);} 
+  .ring-item .ring-num{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:1;}
+  .ring-item .ring-label{font-size:0.8rem;color:var(--muted);margin-top:10px;max-width:140px;}
+
+  @media(max-width:520px){
+    .ring-figure{width:80px;height:80px;}
+    .ring-item svg{width:80px;height:80px;}
+    .ring-item .ring-num{font-size:1.05rem;}
+    .ring-item .ring-label{max-width:120px;}
+  }
 
   /* ---------- PROJECTS ---------- */
   #projects{background:var(--ink);}
@@ -450,6 +465,18 @@
   @media(max-width:520px){
     .stat-row{grid-template-columns:1fr;}
     .bar-chart{gap:10px;}
+  }
+
+  /* Extra small device tweaks */
+  @media(max-width:420px){
+    .wrap{padding:0 16px;}
+    nav.wrap{padding-top:12px;padding-bottom:12px;}
+    .logo{font-size:0.98rem;}
+    .logo-mark{width:30px;height:30px;border-radius:8px;font-size:0.85rem;}
+    .hero{padding-top:72px;}
+    .hero h1{font-size:clamp(1.8rem,8.5vw,3rem);}
+    .eyebrow{font-size:0.72rem;padding:6px 12px;}
+    .hero p.sub{font-size:0.98rem;}
   }
 </style>
 </head>
@@ -597,23 +624,31 @@
         <div class="cap">Team health, at a glance</div>
         <div class="rings-grid" id="ringsGrid">
           <div class="ring-item" data-pct="94" data-color="var(--gold)">
-            <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
-            <div class="ring-num">94%</div>
+            <div class="ring-figure">
+              <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
+              <div class="ring-num">94%</div>
+            </div>
             <div class="ring-label">Retention rate</div>
           </div>
           <div class="ring-item" data-pct="78" data-color="var(--indigo-soft)">
-            <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--indigo-soft)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
-            <div class="ring-num">+78</div>
+            <div class="ring-figure">
+              <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--indigo-soft)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
+              <div class="ring-num">+78</div>
+            </div>
             <div class="ring-label">Employee NPS</div>
           </div>
           <div class="ring-item" data-pct="45" data-color="var(--violet)">
-            <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--violet)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
-            <div class="ring-num">-45%</div>
+            <div class="ring-figure">
+              <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--violet)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
+              <div class="ring-num">-45%</div>
+            </div>
             <div class="ring-label">Time-to-hire</div>
           </div>
           <div class="ring-item" data-pct="40" data-color="var(--gold-soft)">
-            <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--gold-soft)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
-            <div class="ring-num">40%</div>
+            <div class="ring-figure">
+              <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle class="ring-fg" cx="50" cy="50" r="42" fill="none" stroke="var(--gold-soft)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
+              <div class="ring-num">40%</div>
+            </div>
             <div class="ring-label">Internal promotions</div>
           </div>
         </div>
@@ -955,7 +990,7 @@
       if(p.y<0||p.y>canvas.height) p.vy*=-1;
       ctx.beginPath();
       ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle = 'rgba(232,181,77,0.55)';
+      ctx.fillStyle = 'rgba(22,163,74,0.55)';
       ctx.fill();
     });
     for(let i=0;i<particles.length;i++){
@@ -967,7 +1002,7 @@
           ctx.beginPath();
           ctx.moveTo(a.x,a.y);
           ctx.lineTo(b.x,b.y);
-          ctx.strokeStyle = `rgba(124,116,240,${0.14*(1-dist/110)})`;
+          ctx.strokeStyle = `rgba(16,185,129,${0.12*(1-dist/110)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
